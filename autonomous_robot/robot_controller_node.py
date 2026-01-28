@@ -50,7 +50,7 @@ class RobotControllerNode(Node):
         angular_z = p_term + d_term
         
         # Safety clamp
-        # angular_z = max(min(angular_z, 1.0), -1.0)
+        angular_z = max(min(angular_z, 1.0), -1.0)
 
         print(f'Angular z = {angular_z}')
         
