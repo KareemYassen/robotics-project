@@ -17,6 +17,11 @@ class RobotControllerNode(Node):
         self.kd = self.get_parameter('kd').get_parameter_value().double_value
         self.speed = self.get_parameter('forward_speed').get_parameter_value().double_value
         topic_name = self.get_parameter('cmd_vel_topic').get_parameter_value().string_value
+        self.speeds = {
+            0.0: 0.3,
+            8.0: 0.1,
+            16.0: 0.3,
+        }
         
         # Subscriber to Error
         self.subscription = self.create_subscription(
